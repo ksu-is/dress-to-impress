@@ -37,5 +37,5 @@ Assigned to: Me
 - [x] Create a basic Tkinter game window
 - [x] Add a welcome screen and Start button
 - [x] Create three fashion themes
-- [ ] Add buttons for outfit selections
+- [x] Add buttons for outfit selections
 - [ ] Test the basic game features
