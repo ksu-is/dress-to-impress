@@ -15,7 +15,7 @@ title = tk.Label(
     bg="lightpink",
     fg="deeppink"
 )
-title.pack(pady=60)
+title.pack(pady=20)
 
 # Welcome message
 welcome = tk.Label(
@@ -28,11 +28,18 @@ welcome = tk.Label(
 welcome.pack(pady=20)
 # List of fashion themes
 themes = ["Casual", "Red Carpet", "Beach Day"]
+
+# Store the player's clothing selections
+top_choice = tk.StringVar(value="Not selected")
+bottom_choice = tk.StringVar(value="Not selected")
+shoe_choice = tk.StringVar(value="Not selected")
+
 # Function to start the game
 def start_game():
     theme = random.choice(themes)
     welcome.config(text="Your theme is: " + theme)
-    start_button.config(state="disabled")
+    start_button.pack_forget()
+    outfit_frame.pack(pady=10)
 
 # Start Game button
 start_button = tk.Button(
@@ -43,6 +50,70 @@ start_button = tk.Button(
     command=start_game
 )
 start_button.pack(pady=20)
+
+# Create the outfit selection area
+outfit_frame = tk.Frame(window, bg="lightpink")
+
+# Top selections
+tk.Label(outfit_frame, text="Choose a Top",
+         bg="lightpink", font=("Arial", 14)).pack()
+
+top_frame = tk.Frame(outfit_frame, bg="lightpink")
+top_frame.pack(pady=5)
+
+tk.Button(top_frame, text="T-Shirt",
+          command=lambda: top_choice.set("T-Shirt")).pack(side="left")
+
+tk.Button(top_frame, text="Sparkly Top",
+          command=lambda: top_choice.set("Sparkly Top")).pack(side="left")
+
+tk.Button(top_frame, text="Tank Top",
+          command=lambda: top_choice.set("Tank Top")).pack(side="left")
+
+# Bottom selections
+tk.Label(outfit_frame, text="Choose a Bottom",
+         bg="lightpink", font=("Arial", 14)).pack()
+
+bottom_frame = tk.Frame(outfit_frame, bg="lightpink")
+bottom_frame.pack(pady=5)
+
+tk.Button(bottom_frame, text="Jeans",
+          command=lambda: bottom_choice.set("Jeans")).pack(side="left")
+
+tk.Button(bottom_frame, text="Skirt",
+          command=lambda: bottom_choice.set("Skirt")).pack(side="left")
+
+tk.Button(bottom_frame, text="Shorts",
+          command=lambda: bottom_choice.set("Shorts")).pack(side="left")
+
+# Shoe selections
+tk.Label(outfit_frame, text="Choose Your Shoes",
+         bg="lightpink", font=("Arial", 14)).pack()
+
+shoe_frame = tk.Frame(outfit_frame, bg="lightpink")
+shoe_frame.pack(pady=5)
+
+tk.Button(shoe_frame, text="Sneakers",
+          command=lambda: shoe_choice.set("Sneakers")).pack(side="left")
+
+tk.Button(shoe_frame, text="Heels",
+          command=lambda: shoe_choice.set("Heels")).pack(side="left")
+
+tk.Button(shoe_frame, text="Sandals",
+          command=lambda: shoe_choice.set("Sandals")).pack(side="left")
+
+# Display the player's selections
+tk.Label(outfit_frame, text="Your Selected Outfit",
+         bg="lightpink", font=("Arial", 14, "bold")).pack(pady=10)
+
+tk.Label(outfit_frame, textvariable=top_choice,
+         bg="lightpink").pack()
+
+tk.Label(outfit_frame, textvariable=bottom_choice,
+         bg="lightpink").pack()
+
+tk.Label(outfit_frame, textvariable=shoe_choice,
+         bg="lightpink").pack()
 
 # Keep the game window open
 window.mainloop()
