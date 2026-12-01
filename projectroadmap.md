@@ -38,4 +38,4 @@ Assigned to: Me
 - [x] Add a welcome screen and Start button
 - [x] Create three fashion themes
 - [x] Add buttons for outfit selections
-- [ ] Test the basic game features
+- [x] Test the basic game features
