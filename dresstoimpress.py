@@ -118,6 +118,10 @@ tk.Label(outfit_frame, textvariable=shoe_choice,
 
 # Function to calculate the outfit score
 def calculate_score():
+    if top_choice.get() == "Not selected" or bottom_choice.get() == "Not selected" or shoe_choice.get() == "Not selected":
+            score_label.config(text="")
+            feedback_label.config(text="Please select all clothing items!")
+            return
     score = 0
 
     if theme == "Casual":
@@ -145,6 +149,14 @@ def calculate_score():
             score += 10
 
     score_label.config(text="Your Score: " + str(score) + "/30")
+    if score == 30:
+        feedback_label.config(text="Amazing! You dressed to impress!")
+    elif score == 20:
+        feedback_label.config(text="Great job! Almost perfect!")
+    elif score == 10:
+        feedback_label.config(text="Nice try! Keep practicing!")
+    else:
+        feedback_label.config(text="Better luck next time!")
 
 # Submit Outfit button
 submit_button = tk.Button(
@@ -165,6 +177,34 @@ score_label = tk.Label(
     fg="deeppink"
 )
 score_label.pack()
+
+# Display feedback
+feedback_label = tk.Label(
+    outfit_frame,
+    text="",
+    font=("Arial", 14),
+    bg="lightpink"
+)
+feedback_label.pack(pady=5)
+
+# Function to restart the game
+def play_again():
+    top_choice.set("Not selected")
+    bottom_choice.set("Not selected")
+    shoe_choice.set("Not selected")
+    score_label.config(text="")
+    feedback_label.config(text="")
+    start_game()
+
+# Play Again button
+play_again_button = tk.Button(
+    outfit_frame,
+    text="Play Again",
+    font=("Arial", 14),
+    fg="deeppink",
+    command=play_again
+)
+play_again_button.pack(pady=10)
 
 # Keep the game window open
 window.mainloop()
