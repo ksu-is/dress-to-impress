@@ -36,6 +36,7 @@ shoe_choice = tk.StringVar(value="Not selected")
 
 # Function to start the game
 def start_game():
+    global theme
     theme = random.choice(themes)
     welcome.config(text="Your theme is: " + theme)
     start_button.pack_forget()
@@ -114,6 +115,56 @@ tk.Label(outfit_frame, textvariable=bottom_choice,
 
 tk.Label(outfit_frame, textvariable=shoe_choice,
          bg="lightpink").pack()
+
+# Function to calculate the outfit score
+def calculate_score():
+    score = 0
+
+    if theme == "Casual":
+        if top_choice.get() == "T-Shirt":
+            score += 10
+        if bottom_choice.get() == "Jeans":
+            score += 10
+        if shoe_choice.get() == "Sneakers":
+            score += 10
+
+    elif theme == "Red Carpet":
+        if top_choice.get() == "Sparkly Top":
+            score += 10
+        if bottom_choice.get() == "Skirt":
+            score += 10
+        if shoe_choice.get() == "Heels":
+            score += 10
+
+    elif theme == "Beach Day":
+        if top_choice.get() == "Tank Top":
+            score += 10
+        if bottom_choice.get() == "Shorts":
+            score += 10
+        if shoe_choice.get() == "Sandals":
+            score += 10
+
+    score_label.config(text="Your Score: " + str(score) + "/30")
+
+# Submit Outfit button
+submit_button = tk.Button(
+    outfit_frame,
+    text="Submit Outfit",
+    font=("Arial", 14),
+    fg="deeppink",
+    command=calculate_score
+)
+submit_button.pack(pady=10)
+
+# Display the player's score
+score_label = tk.Label(
+    outfit_frame,
+    text="",
+    font=("Arial", 16, "bold"),
+    bg="lightpink",
+    fg="deeppink"
+)
+score_label.pack()
 
 # Keep the game window open
 window.mainloop()
