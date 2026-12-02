@@ -1,31 +1,48 @@
 import tkinter as tk
 import random
 
+# Game colors
+background = "#FFF1F5"
+cream = "#FFFCF8"
+rose = "#922D59"
+soft_pink = "#F5DEE7"
+
 # Create the main game window
 window = tk.Tk()
 window.title("Dress to Impress")
 window.geometry("600x500")
-window.configure(bg="lightpink")
+window.configure(bg=background)
 
 # Game title
 title = tk.Label(
     window,
     text="Dress to Impress",
-    font=("Arial", 28, "bold"),
-    bg="lightpink",
-    fg="deeppink"
+    font=("Georgia", 36, "bold italic"),
+    bg=background,
+    fg=rose
 )
 title.pack(pady=20)
+
+# Game tagline
+tagline = tk.Label(
+    window,
+    text="Your style. Your runway.",
+    font=("Georgia", 14, "italic"),
+    bg=background,
+    fg=rose
+)
+tagline.pack(pady=5)
 
 # Welcome message
 welcome = tk.Label(
     window,
     text="Welcome to Dress to Impress!\nGet ready to show off your style!",
-    font=("Arial", 15),
-    bg="lightpink",
-    fg="black"
+    font=("Arial", 16, "bold"),
+    bg=background,
+    fg=rose
 )
-welcome.pack(pady=20)
+welcome.pack(pady=15)
+
 # List of fashion themes
 themes = ["Casual", "Red Carpet", "Beach Day"]
 
@@ -38,28 +55,32 @@ shoe_choice = tk.StringVar(value="Not selected")
 def start_game():
     global theme
     theme = random.choice(themes)
-    welcome.config(text="Your theme is: " + theme)
+    welcome.config(text="YOUR THEME: " + theme.upper())
     start_button.pack_forget()
     outfit_frame.pack(pady=10)
 
 # Start Game button
 start_button = tk.Button(
     window,
-    text="Start Game",
-    font=("Arial", 16),
-    fg="deeppink",
-    command=start_game
+    text="Start Styling",
+    font=("Arial", 18, "bold"),
+    fg=rose,
+    command=start_game,
+    padx=20,
+    pady=8,
+    cursor="hand2"
 )
 start_button.pack(pady=20)
 
 # Create the outfit selection area
-outfit_frame = tk.Frame(window, bg="lightpink")
+outfit_frame = tk.Frame(window, bg=background)
 
 # Top selections
 tk.Label(outfit_frame, text="Choose a Top",
-         bg="lightpink", font=("Arial", 14)).pack()
+         bg="#FFF0F5", fg="#A63368",
+         font=("Georgia", 16, "bold")).pack()
 
-top_frame = tk.Frame(outfit_frame, bg="lightpink")
+top_frame = tk.Frame(outfit_frame, bg="#FFF0F5")
 top_frame.pack(pady=5)
 
 tk.Button(top_frame, text="T-Shirt",
@@ -81,9 +102,10 @@ tk.Button(top_frame, text="Crop Top",
 
 # Bottom selections
 tk.Label(outfit_frame, text="Choose a Bottom",
-         bg="lightpink", font=("Arial", 14)).pack()
+         bg="#FFF0F5", fg="#A63368",
+         font=("Georgia", 16, "bold")).pack()
 
-bottom_frame = tk.Frame(outfit_frame, bg="lightpink")
+bottom_frame = tk.Frame(outfit_frame, bg="#FFF0F5")
 bottom_frame.pack(pady=5)
 
 tk.Button(bottom_frame, text="Jeans",
@@ -105,9 +127,10 @@ tk.Button(bottom_frame, text="Linen Pants",
 
 # Shoe selections
 tk.Label(outfit_frame, text="Choose Your Shoes",
-         bg="lightpink", font=("Arial", 14)).pack()
+         bg="#FFF0F5", fg="#A63368",
+         font=("Georgia", 16, "bold")).pack()
 
-shoe_frame = tk.Frame(outfit_frame, bg="lightpink")
+shoe_frame = tk.Frame(outfit_frame, bg="#FFF0F5")
 shoe_frame.pack(pady=5)
 
 tk.Button(shoe_frame, text="Sneakers",
@@ -129,16 +152,16 @@ tk.Button(shoe_frame, text="Flip Flops",
 
 # Display the player's selections
 tk.Label(outfit_frame, text="Your Selected Outfit",
-         bg="lightpink", font=("Arial", 14, "bold")).pack(pady=10)
-
+         bg="#FFF0F5", fg="#A63368",
+         font=("Georgia", 16, "bold")).pack()
 tk.Label(outfit_frame, textvariable=top_choice,
-         bg="lightpink").pack()
+         bg="#FFF0F5").pack()
 
 tk.Label(outfit_frame, textvariable=bottom_choice,
-         bg="lightpink").pack()
+         bg="#FFF0F5").pack()
 
 tk.Label(outfit_frame, textvariable=shoe_choice,
-         bg="lightpink").pack()
+         bg="#FFF0F5").pack()
 
 # Function to calculate the outfit score
 def calculate_score():
@@ -186,8 +209,8 @@ def calculate_score():
 submit_button = tk.Button(
     outfit_frame,
     text="Submit Outfit",
-    font=("Arial", 14),
-    fg="deeppink",
+    font=("Georgia", 16, "bold"),
+    fg="#A63368",
     command=calculate_score
 )
 submit_button.pack(pady=10)
@@ -197,7 +220,7 @@ score_label = tk.Label(
     outfit_frame,
     text="",
     font=("Arial", 16, "bold"),
-    bg="lightpink",
+    bg="#FFF0F5",
     fg="deeppink"
 )
 score_label.pack()
@@ -207,7 +230,7 @@ feedback_label = tk.Label(
     outfit_frame,
     text="",
     font=("Arial", 14),
-    bg="lightpink"
+    bg="#FFF0F5"
 )
 feedback_label.pack(pady=5)
 
@@ -224,8 +247,8 @@ def play_again():
 play_again_button = tk.Button(
     outfit_frame,
     text="Play Again",
-    font=("Arial", 14),
-    fg="deeppink",
+    font=("Georgia", 16, "bold"),
+    fg="#A63368",
     command=play_again
 )
 play_again_button.pack(pady=10)
