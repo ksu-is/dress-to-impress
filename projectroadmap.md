@@ -39,3 +39,4 @@ Assigned to: Me
 - [x] Create three fashion themes
 - [x] Add buttons for outfit selections
 - [x] Test the basic game features
+- [x] Improve gaming functions
