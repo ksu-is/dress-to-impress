@@ -70,6 +70,14 @@ tk.Button(top_frame, text="Sparkly Top",
 
 tk.Button(top_frame, text="Tank Top",
           command=lambda: top_choice.set("Tank Top")).pack(side="left")
+tk.Button(top_frame, text="Hoodie",
+          command=lambda: top_choice.set("Hoodie")).pack(side="left")
+
+tk.Button(top_frame, text="Corset Top",
+          command=lambda: top_choice.set("Corset Top")).pack(side="left")
+
+tk.Button(top_frame, text="Crop Top",
+          command=lambda: top_choice.set("Crop Top")).pack(side="left")
 
 # Bottom selections
 tk.Label(outfit_frame, text="Choose a Bottom",
@@ -86,6 +94,14 @@ tk.Button(bottom_frame, text="Skirt",
 
 tk.Button(bottom_frame, text="Shorts",
           command=lambda: bottom_choice.set("Shorts")).pack(side="left")
+tk.Button(bottom_frame, text="Leggings",
+          command=lambda: bottom_choice.set("Leggings")).pack(side="left")
+
+tk.Button(bottom_frame, text="Dress Pants",
+          command=lambda: bottom_choice.set("Dress Pants")).pack(side="left")
+
+tk.Button(bottom_frame, text="Linen Pants",
+          command=lambda: bottom_choice.set("Linen Pants")).pack(side="left")
 
 # Shoe selections
 tk.Label(outfit_frame, text="Choose Your Shoes",
@@ -102,6 +118,14 @@ tk.Button(shoe_frame, text="Heels",
 
 tk.Button(shoe_frame, text="Sandals",
           command=lambda: shoe_choice.set("Sandals")).pack(side="left")
+tk.Button(shoe_frame, text="Boots",
+          command=lambda: shoe_choice.set("Boots")).pack(side="left")
+
+tk.Button(shoe_frame, text="Ballet Flats",
+          command=lambda: shoe_choice.set("Ballet Flats")).pack(side="left")
+
+tk.Button(shoe_frame, text="Flip Flops",
+          command=lambda: shoe_choice.set("Flip Flops")).pack(side="left")
 
 # Display the player's selections
 tk.Label(outfit_frame, text="Your Selected Outfit",
@@ -125,27 +149,27 @@ def calculate_score():
     score = 0
 
     if theme == "Casual":
-        if top_choice.get() == "T-Shirt":
+        if top_choice.get() in ["T-Shirt", "Hoodie"]:
             score += 10
-        if bottom_choice.get() == "Jeans":
+        if bottom_choice.get() in ["Jeans", "Leggings"]:
             score += 10
-        if shoe_choice.get() == "Sneakers":
+        if shoe_choice.get() in ["Sneakers", "Boots"]:
             score += 10
 
     elif theme == "Red Carpet":
-        if top_choice.get() == "Sparkly Top":
+        if top_choice.get() in ["Sparkly Top", "Corset Top"]:
             score += 10
-        if bottom_choice.get() == "Skirt":
+        if bottom_choice.get() in ["Skirt", "Dress Pants"]:
             score += 10
-        if shoe_choice.get() == "Heels":
+        if shoe_choice.get() in ["Heels", "Ballet Flats"]:
             score += 10
 
     elif theme == "Beach Day":
-        if top_choice.get() == "Tank Top":
+        if top_choice.get() in ["Tank Top", "Crop Top"]:
             score += 10
-        if bottom_choice.get() == "Shorts":
+        if bottom_choice.get() in ["Shorts", "Linen Pants"]:
             score += 10
-        if shoe_choice.get() == "Sandals":
+        if shoe_choice.get() in ["Sandals", "Flip Flops"]:
             score += 10
 
     score_label.config(text="Your Score: " + str(score) + "/30")
